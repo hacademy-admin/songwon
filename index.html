@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#182f67">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23182f67'/%3E%3Cpath d='M9 8h14v3H9zM9 14.5h14v3H9zM9 21h9v3H9z' fill='%23fff'/%3E%3C/svg%3E">
+<title>송지헌T 송원자료</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 과학 선생님 파일함과 같은 색 · 글꼴 · 책장 목록 */
+:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#1b1f2a;--mute:#616877;--line:#e2e6ee;--navy:#182f67;--soft:#e3eaf8;--hl:#fff1b8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.wrap{max-width:960px;margin:auto;padding:0 max(4vw,16px)}
+header{padding-top:clamp(24px,4vw,44px)}
+h1{font-size:clamp(26px,4.6vw,34px);line-height:1.25;margin:0 0 16px;color:var(--navy)}
+#q{width:100%;font:inherit;padding:13px 16px;border:2px solid var(--navy);border-radius:12px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding-top:12px}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:15px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+section{margin-top:28px}
+h2{font-size:21px;margin:0 0 8px}h2 small{font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.set{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px}
+.set+.set{border-top:1px solid var(--line)}
+.cov{width:72px;aspect-ratio:210/297;padding:0;border:0;border-radius:4px;overflow:hidden;background:var(--soft);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.cov img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.nm{font-weight:700;line-height:1.4}.meta{font-size:13px;color:var(--mute);margin-top:2px}
+.fs{display:grid;gap:6px;justify-items:stretch}
+.f{display:grid;grid-template-columns:minmax(104px,1fr) auto auto;border:1.5px solid var(--navy);border-radius:9px;overflow:hidden}
+.f>*{border:0;background:var(--card);min-height:44px;padding:0 13px;font-size:14px;color:var(--navy);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.f>*+*{border-left:1px solid var(--line)}
+.f>:first-child{background:var(--soft);font-weight:700}
+.f>:hover{background:var(--hl)}
+.f>:focus-visible{outline-offset:-3px}
+@media(max-width:640px){.set{grid-template-columns:60px minmax(0,1fr);gap:10px 14px}.cov{width:60px}.fs{grid-column:1/-1}}
+.none{padding:40px 0;text-align:center;color:var(--mute)}
+.foot{font-size:13px;color:var(--mute);padding:28px 0 40px;margin:0}
+#viewer{position:fixed;inset:0;background:#e6e9ef;display:none;flex-direction:column;z-index:9}
+#viewer.on{display:flex}
+.vb{background:var(--card);border-bottom:1px solid var(--line);padding:8px max(2vw,10px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vb .t{flex:1 1 150px}.vb .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vb .t small{font-size:13px;color:var(--mute)}
+.vb button,.vb a{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;text-decoration:none;display:inline-grid;place-items:center}
+.vb .pr{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+@media(max-width:640px){.vb .t{flex-basis:calc(100% - 60px)}.vb a,.vb .pr{flex:1}}
+#pages{flex:1;overflow:auto;padding:12px 8px 40px}
+.pg{margin:0 auto 12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}.pg canvas{width:100%;height:100%;display:block}
+.vmsg{text-align:center;color:var(--mute);padding:30px}
+</style>
+</head>
+<body>
+<div class="wrap" id="home">
+<header>
+  <h1>송지헌T 송원자료</h1>
+  <input id="q" type="search" placeholder="찾기: 고1 3주, 운동량, VECTOR 정답" autocomplete="off" aria-label="자료 찾기">
+  <div class="chips" id="chips" role="group" aria-label="학년"></div>
+</header>
+<main id="main"></main>
+<p class="foot" id="foot"></p>
+</div>
+<div id="viewer" role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="vb">
+    <button id="vback" aria-label="목록으로">←</button>
+    <div class="t"><b id="vt"></b><small id="vs"></small></div>
+    <button id="zo" aria-label="작게">−</button><button id="zi" aria-label="크게">+</button>
+    <a id="vdl">다운로드</a><button class="pr" id="vprint">프린트</button>
+  </div>
+  <div id="pages"></div>
+</div>
+<script>
+const D={"date": "2026년 12월 28일", "sec": ["주차별 테스트 고1", "주차별 테스트 수능", "주차별 테스트 고2", "통합과학 물리 · 지구과학 교재", "통합과학 화학 · 생명과학 교재", "문제해부 주간지 고1", "문제해부 주간지 수능", "물리학 VECTOR", "물리학 윈터 주간지"], "sets": [{"sec": "통합과학 물리 · 지구과학 교재", "g": "고1", "name": "헌's법 물리 · 지구과학 특강 고1", "desc": "", "files": [{"lab": "교재", "f": "1_통합과학_물리지학_교재/송원특강_고1_교재_전체_v1.7.pdf", "name": "송원특강_고1_교재_전체_v1.7.pdf", "n": 132, "size": 7952253, "ver": "1.7"}, {"lab": "빠른 정답", "f": "1_통합과학_물리지학_교재/송원특강_고1_빠른정답_한장_v1.7.pdf", "name": "송원특강_고1_빠른정답_한장_v1.7.pdf", "n": 1, "size": 142804, "ver": "1.7"}], "cv": "cover/eb92b2dd7802.jpg"}, {"sec": "통합과학 물리 · 지구과학 교재", "g": "수능", "name": "헌's법 물리 · 지구과학 특강 수능", "desc": "", "files": [{"lab": "교재", "f": "1_통합과학_물리지학_교재/송원특강_수능_교재_전체_v1.7.pdf", "name": "송원특강_수능_교재_전체_v1.7.pdf", "n": 132, "size": 7956095, "ver": "1.7"}, {"lab": "빠른 정답", "f": "1_통합과학_물리지학_교재/송원특강_수능_빠른정답_한장_v1.7.pdf", "name": "송원특강_수능_빠른정답_한장_v1.7.pdf", "n": 1, "size": 142973, "ver": "1.7"}], "cv": "cover/c2fb990a0bee.jpg"}, {"sec": "통합과학 화학 · 생명과학 교재", "g": "고1", "name": "헌's법 화학 · 생명과학 특강 고1", "desc": "", "files": [{"lab": "교재", "f": "3_통합과학_화학생명_교재/송원특강_화생_고1_교재_전체_v1.0.pdf", "name": "송원특강_화생_고1_교재_전체_v1.0.pdf", "n": 132, "size": 5870572, "ver": "1.0"}, {"lab": "빠른 정답", "f": "3_통합과학_화학생명_교재/송원특강_화생_고1_빠른정답_한장_v1.0.pdf", "name": "송원특강_화생_고1_빠른정답_한장_v1.0.pdf", "n": 1, "size": 143051, "ver": "1.0"}], "cv": "cover/23567836380e.jpg"}, {"sec": "통합과학 화학 · 생명과학 교재", "g": "수능", "name": "헌's법 화학 · 생명과학 특강 수능", "desc": "", "files": [{"lab": "교재", "f": "3_통합과학_화학생명_교재/송원특강_화생_수능_교재_전체_v1.0.pdf", "name": "송원특강_화생_수능_교재_전체_v1.0.pdf", "n": 132, "size": 5478118, "ver": "1.0"}, {"lab": "빠른 정답", "f": "3_통합과학_화학생명_교재/송원특강_화생_수능_빠른정답_한장_v1.0.pdf", "name": "송원특강_화생_수능_빠른정답_한장_v1.0.pdf", "n": 1, "size": 143281, "ver": "1.0"}], "cv": "cover/6d31e9155812.jpg"}, {"sec": "문제해부 주간지 고1", "g": "고1", "name": "1주 측정과 신호, 별빛의 스펙트럼", "desc": "과학의 기초 · 물질과 규칙성", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/고1/송원특강_고1_주간지_1주_v1.5.pdf", "name": "송원특강_고1_주간지_1주_v1.5.pdf", "n": 16, "size": 843016, "ver": "1.5"}], "cv": "cover/229488a09752.jpg"}, {"sec": "문제해부 주간지 고1", "g": "고1", "name": "2주 원소의 탄생과 물질의 전기적 성질", "desc": "물질과 규칙성", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/고1/송원특강_고1_주간지_2주_v1.5.pdf", "name": "송원특강_고1_주간지_2주_v1.5.pdf", "n": 16, "size": 1527788, "ver": "1.5"}], "cv": "cover/3bad594abc00.jpg"}, {"sec": "문제해부 주간지 고1", "g": "고1", "name": "3주 지구 시스템과 판의 움직임", "desc": "시스템과 상호작용", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/고1/송원특강_고1_주간지_3주_v1.5.pdf", "name": "송원특강_고1_주간지_3주_v1.5.pdf", "n": 16, "size": 1111496, "ver": "1.5"}], "cv": "cover/e038ae98a76e.jpg"}, {"sec": "문제해부 주간지 고1", "g": "고1", "name": "4주 중력과 운동", "desc": "시스템과 상호작용", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/고1/송원특강_고1_주간지_4주_v1.5.pdf", "name": "송원특강_고1_주간지_4주_v1.5.pdf", "n": 16, "size": 967385, "ver": "1.5"}], "cv": "cover/d1e9f322234b.jpg"}, {"sec": "문제해부 주간지 고1", "g": "고1", "name": "5주 운동량과 충격량", "desc": "시스템과 상호작용", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/고1/송원특강_고1_주간지_5주_v1.5.pdf", "name": "송원특강_고1_주간지_5주_v1.5.pdf", "n": 16, "size": 959756, "ver": "1.5"}], "cv": "cover/523e6f334533.jpg"}, {"sec": "문제해부 주간지 고1", "g": "고1", "name": "6주 지질 시대와 생물의 역사", "desc": "변화와 다양성", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/고1/송원특강_고1_주간지_6주_v1.5.pdf", "name": "송원특강_고1_주간지_6주_v1.5.pdf", "n": 16, "size": 1619630, "ver": "1.5"}], "cv": "cover/7ca2031d4b56.jpg"}, {"sec": "문제해부 주간지 고1", "g": "고1", "name": "7주 기후 변화와 태양 에너지", "desc": "환경과 에너지", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/고1/송원특강_고1_주간지_7주_v1.5.pdf", "name": "송원특강_고1_주간지_7주_v1.5.pdf", "n": 16, "size": 897504, "ver": "1.5"}], "cv": "cover/cc115d2c6773.jpg"}, {"sec": "문제해부 주간지 고1", "g": "고1", "name": "8주 전자기 유도와 에너지 효율", "desc": "환경과 에너지", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/고1/송원특강_고1_주간지_8주_v1.5.pdf", "name": "송원특강_고1_주간지_8주_v1.5.pdf", "n": 16, "size": 964965, "ver": "1.5"}], "cv": "cover/bcc5afd227f0.jpg"}, {"sec": "문제해부 주간지 수능", "g": "수능", "name": "1주 측정과 신호, 물질의 전기적 성질", "desc": "물리", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/수능/송원특강_수능_주간지_1주_v1.5.pdf", "name": "송원특강_수능_주간지_1주_v1.5.pdf", "n": 16, "size": 875013, "ver": "1.5"}], "cv": "cover/67ace47ee30f.jpg"}, {"sec": "문제해부 주간지 수능", "g": "수능", "name": "2주 중력과 운동", "desc": "물리", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/수능/송원특강_수능_주간지_2주_v1.5.pdf", "name": "송원특강_수능_주간지_2주_v1.5.pdf", "n": 16, "size": 968659, "ver": "1.5"}], "cv": "cover/fb3ce8c262ae.jpg"}, {"sec": "문제해부 주간지 수능", "g": "수능", "name": "3주 운동량과 충격량", "desc": "물리", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/수능/송원특강_수능_주간지_3주_v1.5.pdf", "name": "송원특강_수능_주간지_3주_v1.5.pdf", "n": 16, "size": 1003462, "ver": "1.5"}], "cv": "cover/6b9f806a1617.jpg"}, {"sec": "문제해부 주간지 수능", "g": "수능", "name": "4주 전자기 유도와 에너지 효율", "desc": "물리", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/수능/송원특강_수능_주간지_4주_v1.5.pdf", "name": "송원특강_수능_주간지_4주_v1.5.pdf", "n": 16, "size": 1006151, "ver": "1.5"}], "cv": "cover/83cedef94cad.jpg"}, {"sec": "문제해부 주간지 수능", "g": "수능", "name": "5주 우주와 별이 만든 원소", "desc": "지구과학", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/수능/송원특강_수능_주간지_5주_v1.5.pdf", "name": "송원특강_수능_주간지_5주_v1.5.pdf", "n": 16, "size": 1644738, "ver": "1.5"}], "cv": "cover/4b3f3dc2f605.jpg"}, {"sec": "문제해부 주간지 수능", "g": "수능", "name": "6주 지구 시스템과 판의 움직임", "desc": "지구과학", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/수능/송원특강_수능_주간지_6주_v1.5.pdf", "name": "송원특강_수능_주간지_6주_v1.5.pdf", "n": 16, "size": 1124035, "ver": "1.5"}], "cv": "cover/42683957437e.jpg"}, {"sec": "문제해부 주간지 수능", "g": "수능", "name": "7주 지질 시대와 생물의 역사", "desc": "지구과학", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/수능/송원특강_수능_주간지_7주_v1.5.pdf", "name": "송원특강_수능_주간지_7주_v1.5.pdf", "n": 16, "size": 1346800, "ver": "1.5"}], "cv": "cover/5b0a142ce394.jpg"}, {"sec": "문제해부 주간지 수능", "g": "수능", "name": "8주 태양 에너지와 기후 변화", "desc": "지구과학", "files": [{"lab": "주간지", "f": "2_통합과학_물리지학_주간지/수능/송원특강_수능_주간지_8주_v1.5.pdf", "name": "송원특강_수능_주간지_8주_v1.5.pdf", "n": 16, "size": 878245, "ver": "1.5"}], "cv": "cover/8727484c9d76.jpg"}, {"sec": "물리학 VECTOR", "g": "고2", "name": "VECTOR 물리학 방학특강", "desc": "", "files": [{"lab": "교재", "f": "4_물리학_VECTOR/VECTOR_물리학_방학특강_교재_v1.4.pdf", "name": "VECTOR_물리학_방학특강_교재_v1.4.pdf", "n": 136, "size": 7083065, "ver": "1.4"}, {"lab": "빠른 정답", "f": "4_물리학_VECTOR/VECTOR_물리학_방학특강_빠른정답_v1.4.pdf", "name": "VECTOR_물리학_방학특강_빠른정답_v1.4.pdf", "n": 8, "size": 289635, "ver": "1.4"}, {"lab": "정답과 풀이", "f": "4_물리학_VECTOR/VECTOR_물리학_방학특강_정답과풀이_v1.4.pdf", "name": "VECTOR_물리학_방학특강_정답과풀이_v1.4.pdf", "n": 24, "size": 505466, "ver": "1.4"}], "cv": "cover/afee1f71ba2c.jpg"}, {"sec": "물리학 VECTOR", "g": "고2", "name": "VECTOR 일일 테스트", "desc": "수업 날마다 1장, 15회", "files": [{"lab": "시험지", "f": "4_물리학_VECTOR/VECTOR_물리학_방학특강_일일테스트_v1.0.pdf", "name": "VECTOR_물리학_방학특강_일일테스트_v1.0.pdf", "n": 15, "size": 329231, "ver": "1.0"}, {"lab": "정답", "f": "4_물리학_VECTOR/VECTOR_물리학_방학특강_일일테스트_정답_v1.0.pdf", "name": "VECTOR_물리학_방학특강_일일테스트_정답_v1.0.pdf", "n": 6, "size": 278792, "ver": "1.0"}], "cv": "cover/0202b3ec55f3.jpg"}, {"sec": "물리학 윈터 주간지", "g": "고2", "name": "윈터 3회차 주간지", "desc": "가속도 법칙 · 등가속도 · 운동 그래프", "files": [{"lab": "주간지", "f": "5_물리학_윈터_주간지/물리학_A_Weekly_윈터03_가속도법칙·등가속도·운동그래프_8면_v1.4.pdf", "name": "물리학_A_Weekly_윈터03_가속도법칙·등가속도·운동그래프_8면_v1.4.pdf", "n": 8, "size": 2080418, "ver": "1.4"}, {"lab": "정답", "f": "5_물리학_윈터_주간지/물리학_A_Weekly_윈터03_선생님용정답_v1.4.pdf", "name": "물리학_A_Weekly_윈터03_선생님용정답_v1.4.pdf", "n": 2, "size": 59677, "ver": "1.4"}], "cv": "cover/c1800aaafe1e.jpg"}, {"sec": "물리학 윈터 주간지", "g": "고2", "name": "윈터 3회차 문제해부", "desc": "가속도 법칙 · 등가속도 · 운동 그래프", "files": [{"lab": "문제해부", "f": "5_물리학_윈터_주간지/물리학_A_Weekly_문제해부_윈터03_가속도법칙·등가속도·운동그래프_12면_v1.4.pdf", "name": "물리학_A_Weekly_문제해부_윈터03_가속도법칙·등가속도·운동그래프_12면_v1.4.pdf", "n": 12, "size": 2218562, "ver": "1.4"}, {"lab": "정답", "f": "5_물리학_윈터_주간지/물리학_A_Weekly_문제해부_윈터03_선생님용정답_v1.4.pdf", "name": "물리학_A_Weekly_문제해부_윈터03_선생님용정답_v1.4.pdf", "n": 2, "size": 68563, "ver": "1.4"}], "cv": "cover/4a58f1a23850.jpg"}]};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const url=f=>f.f.split('/').map(encodeURIComponent).join('/');
+const F=[];D.sets.forEach(s=>s.files.forEach(f=>{f.i=F.length;f.s=s;F.push(f)}));
+const G=[['전체',''],['고1','고1'],['수능','수능'],['고2 물리학','고2']];let g='';
+const ic=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`;
+const P=ic('M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z'),L=ic('M12 4v11m-5-5 5 5 5-5M5 20h14');
+function row(s){return `<div class="set"><button class="cov" data-v="${s.files[0].i}" aria-label="${esc(s.name)} 보기"><img src="${s.cv}" alt="" loading="lazy"></button>
+<div><div class="nm">${esc(s.name)}</div><div class="meta">${esc([s.desc,s.files.map(f=>f.lab+' '+f.n+'쪽').join(' · ')].filter(Boolean).join(' | '))}</div></div>
+<div class="fs">${s.files.map(f=>`<div class="f"><button data-v="${f.i}" aria-label="${esc(s.name+' '+f.lab)} 보기">${esc(f.lab)}</button><button data-p="${f.i}" aria-label="${esc(s.name+' '+f.lab)} 프린트">${P}프린트</button><a href="${url(f)}" download="${esc(f.name)}" aria-label="${esc(s.name+' '+f.lab)} 다운로드">${L}다운로드</a></div>`).join('')}</div></div>`}
+function render(){
+  $('chips').innerHTML=G.map(([t,v])=>`<button class="chip" data-g="${v}" aria-pressed="${g===v}">${t}</button>`).join('');
+  const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hit=D.sets.filter(s=>{if(g&&s.g!==g)return false;const h=[s.sec,s.g,s.name,s.desc,...s.files.map(f=>f.lab+' '+f.name)].join(' ').toLowerCase(),h2=h.replace(/\s|'s/g,'');return q.every(w=>h.includes(w)||h2.includes(w))});
+  $('main').innerHTML=D.sec.map(n=>{const a=hit.filter(s=>s.sec===n);return a.length?`<section><h2>${esc(n)}<small>${a.reduce((x,s)=>x+s.files.length,0)}개</small></h2><div class="list">${a.map(row).join('')}</div></section>`:''}).join('')||'<div class="none">찾는 자료가 없어요. 검색어를 줄이거나 "전체"를 눌러 보세요.</div>';
+}
+$('foot').textContent=`PDF ${F.length}개 · ${D.date} 갱신`;
+/* 폰 · 패드는 숨은 창 인쇄가 안 되므로 PDF를 새 창으로 열어 공유 › 프린트를 쓴다 */
+const touch=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let fr=null;
+function print_(f){const u=url(f);if(touch){window.open(u,'_blank');return}
+  if(fr)fr.remove();fr=document.createElement('iframe');fr.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+  fr.onload=()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){window.open(u,'_blank')}};fr.src=u;document.body.appendChild(fr)}
+let lib=null,doc=null,cur=null,io=null,zoom=1,back=null;
+const pdfjs=()=>lib||(lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='lib/pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';ok(pdfjsLib)};s.onerror=()=>{lib=null;no()};document.head.appendChild(s)}));
+const msg=t=>$('pages').innerHTML=`<div class="vmsg">${t}</div>`;
+async function view(f){cur=f;back=document.activeElement;zoom=1;$('vt').textContent=f.s.name+' '+f.lab;$('vs').textContent=f.n+'쪽 · v'+f.ver;$('vdl').href=url(f);$('vdl').download=f.name;
+  $('viewer').classList.add('on');$('home').inert=true;document.body.style.overflow='hidden';$('vback').focus();if(!history.state?.v)history.pushState({v:1},'');
+  msg('불러오는 중…');
+  try{const l=await pdfjs();if(cur!==f)return;const t=l.getDocument({url:url(f),cMapUrl:'lib/cmaps/',cMapPacked:true});t.onProgress=p=>{if(cur===f&&!doc)msg(`불러오는 중… ${Math.min(100,Math.round(p.loaded/f.size*100))}%`)};
+    const d=await t.promise;if(cur!==f){d.destroy();return}doc=d;layout()}catch(e){if(cur===f)msg('여기서 열지 못했어요. 다운로드해서 열어 주세요.')}}
+async function layout(at=0){const d=doc;if(!d)return;const box=$('pages');const v=(await d.getPage(1)).getViewport({scale:1});if(doc!==d)return;
+  const w=Math.round(Math.min(box.clientWidth-16,900)*zoom),dpr=Math.min(devicePixelRatio||1,2);io&&io.disconnect();box.innerHTML='';
+  io=new IntersectionObserver(es=>es.forEach(async e=>{const el=e.target;if(!e.isIntersecting){el.innerHTML='';el.r=0;return}if(el.r)return;el.r=1;
+    const p=await d.getPage(+el.dataset.n).catch(()=>null);if(!p||doc!==d||!el.r)return;const s=p.getViewport({scale:1}),vp=p.getViewport({scale:w/s.width*dpr}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+    try{await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;if(doc===d&&el.r)el.replaceChildren(c)}catch(x){}}),{root:box,rootMargin:'900px 0px'});
+  for(let n=1;n<=d.numPages;n++){const el=document.createElement('div');el.className='pg';el.dataset.n=n;el.style.cssText=`width:${w}px;height:${Math.round(w*v.height/v.width)}px`;box.appendChild(el);io.observe(el)}
+  box.scrollTop=at*box.scrollHeight}
+function close_(){$('viewer').classList.remove('on');$('home').inert=false;document.body.style.overflow='';cur=null;io&&io.disconnect();if(doc){doc.destroy();doc=null}$('pages').innerHTML='';back&&back.focus()}
+const setZ=z=>{const b=$('pages'),a=b.scrollTop/b.scrollHeight;zoom=Math.max(.5,Math.min(2.5,z));layout(a)};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-v],[data-p],[data-g]');if(!t)return;const d=t.dataset;if(d.v)view(F[d.v]);else if(d.p)print_(F[d.p]);else{g=d.g;render();document.querySelector(`[data-g="${g}"]`).focus()}});
+$('q').oninput=render;$('vback').onclick=()=>history.back();window.onpopstate=()=>{if(cur)close_()};
+$('vprint').onclick=()=>print_(cur);$('zi').onclick=()=>setZ(zoom+.25);$('zo').onclick=()=>setZ(zoom-.25);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)history.back()});
+if(history.state?.v)history.replaceState(null,'');
+render();
+</script>
+</body>
+</html>
