@@ -34,9 +34,9 @@ h1{font-size:22px;line-height:1.3;margin:0;color:var(--navy)}
 #day select{width:100%;padding:0 12px;font-size:17px;text-align:center;text-align-last:center}
 .hw{margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 14px}
 .hw>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;font-size:15px}.hw>div+div{border-top:1px solid var(--line)}
-.hw>div:has(details){align-items:start}.hw b{font-size:14px;color:var(--navy);white-space:nowrap}.hw ul{margin:4px 0 2px;padding:0;list-style:none;font-size:14px}.hw li{display:grid;grid-template-columns:54px 62px 1fr;gap:6px;padding:2px 0}
-.hw details summary{cursor:pointer;list-style:none}.hw summary::after{content:"날짜별";margin-left:8px;color:var(--navy);font-size:13px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.hw details[open] summary::after{content:"접기"}
-.hw input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;background:#fff}
+.hw>div{align-items:start!important}.hw>div>b{padding-top:9px}.hw i{display:block;width:max-content;margin-top:3px;padding:1px 7px;border-radius:6px;background:#f6edd8;color:#7a5a12;font-size:12px;font-style:normal;font-weight:600}.hw i[hidden]{display:none}.hw span.no{padding:9px 0;color:var(--mute)}.hw b{font-size:14px;color:var(--navy);white-space:nowrap}.hw ul{margin:4px 0 2px;padding:0;list-style:none;font-size:14px}.hw li{display:grid;grid-template-columns:54px 62px 1fr;gap:6px;padding:2px 0}
+.hw details summary{cursor:pointer;width:max-content;padding:8px 2px;color:var(--navy);font-size:13px;text-decoration:underline;text-underline-offset:3px;list-style:none}.hw details[open] summary{padding-bottom:2px}
+.hw textarea{display:block;width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:#fff;resize:none;overflow:hidden}
 .st{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);min-height:30px;align-items:center}.st b{color:var(--ink)}.st .err{color:var(--bad);font-weight:700}
 #rows{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .ln{display:grid;grid-template-columns:minmax(0,1.3fr) 190px 150px 84px 48px;gap:4px 14px;align-items:center;padding:6px 14px}.ln+.ln{border-top:1px solid var(--line)}
@@ -84,6 +84,7 @@ h1{font-size:22px;line-height:1.3;margin:0;color:var(--navy)}
 #pages{flex:1;overflow:auto;padding:12px 8px 40px}
 .pg{margin:0 auto 12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}.pg canvas{width:100%;height:100%;display:block}
 .vmsg{text-align:center;color:var(--mute);padding:30px}
+#login #re{background:none;color:var(--mute);border:1px solid var(--line);font-weight:500;min-height:44px}#login #re:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -93,6 +94,7 @@ h1{font-size:22px;line-height:1.3;margin:0;color:var(--navy)}
   <label>아이디<input id="uid" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
   <label>비밀번호<input id="upw" name="password" type="password" autocomplete="current-password" required></label>
   <button id="ok">들어가기</button><p id="lm" role="alert"></p>
+  <button id="re" type="button">새로고침</button>
 </form>
 <div id="in" hidden>
   <div id="cls" role="group" aria-label="반"></div>
@@ -159,16 +161,21 @@ const studs=()=>DB.students.filter(s=>s.cls===cls),m=i=>DB.ses[cur.id]?.m?.[i]||
 const PEN='<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1-4L14 3l3 3L7 16z"/></svg>';
 function pick(){const n=today(),a=SES[cls];return a.find(s=>s.d===n&&s.t===me)||a.find(s=>s.d>=n)||a.at(-1)}
 const ck=(f,o,s)=>`<div class="ck" role="group" data-f="${f}">${o.map(([k,c,n])=>`<button data-k="${k}" aria-label="${esc(s.name)} ${n}">${f==='a'&&k==='l'?'지<i>·조</i>':c}</button>`).join('')}</div>`;
-function att(){if(!cur||cur.c!==cls)cur=pick();const a=SES[cls],i=a.indexOf(cur),st=studs(),pv=byId[cls+'-'+cur.t+'-'+(cur.w-1)],l=pv&&list(pv),g=pv?given(pv):'';
+/* 숙제: 미리 넣어 둔 글은 '예시'로 보이고, 지우거나 고치면 그 글이 저장된다. 검사할 숙제 = 지난 수업에 낸 숙제와 같은 글 */
+const hwBox=(id,n,s)=>s?`<div><b>${n}<i hidden>예시</i></b><div><textarea id="${id}" data-h="${s.id}" rows="1" maxlength="1000" aria-label="${n}" placeholder="숙제를 적어 주세요" ${live?'':'readonly'}>${esc(given(s))}</textarea>${id==='chk'?'<details hidden><summary>날짜별로 보기</summary><ul></ul></details>':''}</div></div>`:`<div><b>${n}</b><span class="no">첫 수업이라 없어요.</span></div>`;
+const grow=x=>{x.style.height='auto';x.style.height=x.scrollHeight+2+'px'};
+function paintHw(){$('att').querySelectorAll('textarea').forEach(x=>{const s=byId[x.dataset.h],g=given(s);if(x!==document.activeElement&&x.value!==g)x.value=g;grow(x);
+  x.closest('.hw>div').querySelector('i').hidden=!g||DB.ses[s.id]?.hw!=null;const d=x.parentNode.querySelector('details');if(d){const l=list(s);d.hidden=!l;d.querySelector('ul').innerHTML=l}})}
+addEventListener('resize',()=>$('att').querySelectorAll('textarea').forEach(grow));
+function att(){if(!cur||cur.c!==cls)cur=pick();const a=SES[cls],i=a.indexOf(cur),st=studs(),pv=byId[cls+'-'+cur.t+'-'+(cur.w-1)];
   $('att').innerHTML=`<div id="day"><button data-go="${i-1}" ${i?'':'disabled'} aria-label="앞 수업">‹</button><select aria-label="수업 날짜">${a.map((s,j)=>`<option value="${j}" ${s===cur?'selected':''}>${md(day(s.d))} ${cls==='ph'?'물리':T[s.t]}${s.d===today()?' (오늘)':''}</option>`).join('')}</select><button data-go="${i+1}" ${i<a.length-1?'':'disabled'} aria-label="다음 수업">›</button></div>
-<div class="hw"><div><b>검사할 숙제</b>${l?`<details><summary>${esc(g)}</summary><ul>${l}</ul></details>`:`<span>${esc(g)||(pv?'지난 수업에 적은 숙제가 없어요.':'첫 수업이라 없어요.')}</span>`}</div><div><b>낼 숙제</b><input id="give" maxlength="300" aria-label="낼 숙제" placeholder="완자 34~41쪽, 주간지 ${cur.w}주차" value="${esc(given(cur))}" ${live?'':'readonly'}></div></div>`+
+<div class="hw">${hwBox('chk','검사할 숙제',pv)}${hwBox('give','낼 숙제',cur)}</div>`+
   (!live?`<div class="blank">${API?'명단을 불러오는 중이에요.':'출결 저장소를 연결하면 여기에 학생 이름이 나와요.'}</div>`:!st.length?`<div class="blank">아직 명단이 없어요.<p><a href="${SHEET[cls]||SHEET.x}" target="_blank" rel="noopener">구글시트 명단</a>에 반을 "${CLS[cls]}"으로 적고 이름을 넣으면 여기에 나와요.</p></div>`:
   `<div class="st"><span id="cnt"></span><span id="stat" role="status"></span></div><div id="rows"><div class="ln hd"><span>${st.length}명</span><button data-all="a">모두 출석</button><button data-all="h">모두 다함</button><span>테스트</span><span>비고</span></div>${st.map(s=>`<div class="ln" data-i="${s.id}"><div class="nm">${esc(s.name)}<small>${esc([s.school,s.grade].filter(Boolean).join(' '))}</small></div>${ck('a',A,s)}${ck('h',H,s)}<input class="sc" inputmode="decimal" maxlength="5" aria-label="${esc(s.name)} 테스트 점수"><button class="nb" aria-label="${esc(s.name)} 비고">${PEN}</button><input class="nt" hidden maxlength="200" placeholder="비고" aria-label="${esc(s.name)} 비고"></div>`).join('')}</div>
 <p class="key">과제 ○ 다함 △ 덜함 × 안함. 다시 누르면 지워져요. ‘모두’는 빈칸만 채워요.<br><a href="${SHEET[cls]||SHEET.x}" target="_blank" rel="noopener">명단 · 전화번호 시트</a></p>`);paint()}
-function paint(){if(!live||$('att').hidden||!cur)return;$('att').querySelectorAll('.ln[data-i]').forEach(r=>{const v=m(r.dataset.i),f=document.activeElement;
+function paint(){if($('att').hidden||!cur)return;paintHw();if(!live)return;$('att').querySelectorAll('.ln[data-i]').forEach(r=>{const v=m(r.dataset.i),f=document.activeElement;
     r.querySelectorAll('.ck').forEach(c=>c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',v[c.dataset.f]===b.dataset.k)));
     const s=r.querySelector('.sc'),n=r.querySelector('.nt');if(s!==f)s.value=v.s||'';if(n!==f)n.value=v.n||'';r.querySelector('.nb').classList.toggle('has',!!v.n)});
-  if($('give')&&$('give')!==document.activeElement)$('give').value=given(cur);
   if($('cnt')){const st=studs(),c=k=>st.filter(s=>m(s.id).a===k).length,left=st.filter(s=>!m(s.id).a).length;$('cnt').innerHTML=[['출석','p'],['결석','x'],['지각·조퇴','l']].map(([n,k])=>`${n} <b>${c(k)}</b>`).join('&ensp;')+(left?`&ensp;남음 <b>${left}</b>`:'')}stat()}
 function stat(){const e=$('stat');if(!e)return;const n=going||Object.keys(pend).length;e.className=bad?'err':'';e.textContent=bad?(n?'저장 안 됨. 연결되면 다시 보내요':'연결이 끊겼어요'):n?'저장하는 중':edits?'저장됨':''}
 const set=(i,f,v)=>{save(cur.id,{m:{[i]:{[f]:v}}});paint()};
@@ -179,11 +186,11 @@ $('att').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(d.k){const f=b.parentNode.dataset.f;set(r.dataset.i,f,m(r.dataset.i)[f]===d.k?'':d.k)}});
 /* 글자 칸: 멈추면 저장하고, 칸을 떠날 때도 저장한다. 날짜를 옮겨도 쓰던 수업에 적힌다 */
 let wt=null,wf=null;
-const typed=x=>{const s=cur,i=x.closest('.ln')?.dataset.i,v=x.value.trim();return()=>{wf=null;clearTimeout(wt);if(x.id==='give'){if(given(s)!==v)save(s.id,{hw:v})}else{const f=x.className==='sc'?'s':'n';if((DB.ses[s.id]?.m?.[i]?.[f]||'')!==v)save(s.id,{m:{[i]:{[f]:v}}})}}};
-$('att').addEventListener('input',e=>{if(e.target.matches('#give,.sc,.nt')){clearTimeout(wt);wf=typed(e.target);wt=setTimeout(wf,700)}});
+const typed=x=>{const s=byId[x.dataset.h]||cur,i=x.closest('.ln')?.dataset.i,v=x.value.trim();return()=>{wf=null;clearTimeout(wt);if(x.dataset.h){if(given(s)!==v){save(s.id,{hw:v});paintHw()}}else{const f=x.className==='sc'?'s':'n';if((DB.ses[s.id]?.m?.[i]?.[f]||'')!==v)save(s.id,{m:{[i]:{[f]:v}}})}}};
+$('att').addEventListener('input',e=>{if(e.target.matches('textarea,.sc,.nt')){if(e.target.dataset.h)grow(e.target);clearTimeout(wt);wf=typed(e.target);wt=setTimeout(wf,700)}});
 $('att').addEventListener('focusout',e=>{if(wf)wf();if(e.target.matches('.nt')){e.target.hidden=true;paint()}});
 $('att').addEventListener('change',e=>{if(e.target.matches('select')){cur=SES[cls][e.target.value];att()}});
-$('att').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;if(e.target.matches('.sc')){const a=[...$('att').querySelectorAll('.sc')];(a[a.indexOf(e.target)+1]||e.target).focus()}else if(e.target.matches('.nt,#give'))e.target.blur()});
+$('att').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;if(e.target.matches('.sc')){const a=[...$('att').querySelectorAll('.sc')];(a[a.indexOf(e.target)+1]||e.target).focus()}else if(e.target.matches('.nt'))e.target.blur()});
 /* ── 자료 ── */
 const ic=d=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`;
 const P=ic('M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z'),L=ic('M12 4v11m-5-5 5 5 5-5M5 20h14');
@@ -230,6 +237,11 @@ const WHO={song1:'H',drj:'J'},MSG={pw:'아이디나 비밀번호가 맞지 않�
 
 function enter(w){me=w;cur=null;tab=API?'a':'f';DB={students:[],ses:{}};live=false;edits=0;bad=false;const c=LS.get('hj-cls');if(CLS[c])cls=c;try{pend=JSON.parse(LS.get('hj-pend-'+me)||'{}')}catch(e){pend={}}render();scrollTo(0,0);pull()}
 function out(){if(tok)LS.set('hj-tok','');LS.set('hj-songwon','');tok='';me=null;live=false;DB={students:[],ses:{}};$('att').innerHTML='';render()}
+// 새로고침: Ctrl+Shift+R처럼 기기에 남은 옛 화면을 쓰지 않고 새로 받는다(아직 못 보낸 출결은 그대로 둔다)
+$('re').onclick=async()=>{const b=$('re');b.disabled=true;b.textContent='새로 받는 중…';$('lm').textContent='';
+  try{await Promise.all([location.href.split('#')[0],'lib/pdf.min.js','lib/pdf.worker.min.js'].map(u=>fetch(u,{cache:'reload'}).then(x=>{if(!x.ok)throw 0;return x.blob()})));sessionStorage.setItem('hj-re','1');location.reload()}
+  catch(x){$('lm').textContent='새로 받지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';b.disabled=false;b.textContent='새로고침'}};
+if(sessionStorage.getItem('hj-re')){sessionStorage.removeItem('hj-re');$('re').textContent='새로고침 됐어요'}
 $('login').onsubmit=async e=>{e.preventDefault();$('lm').textContent='';const w=WHO[$('uid').value.trim().toLowerCase()],p=$('upw').value.trim();if(!w){$('lm').textContent=MSG.pw;return}$('ok').disabled=true;
   try{if(API){tok=(await call({op:'login',who:w,pw:p})).tok;LS.set('hj-tok',tok)};$('upw').value='';enter(w)}catch(x){$('lm').textContent=MSG[x]||'연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';$('upw').select()}$('ok').disabled=false};
 $('sw').onclick=()=>{if(going||Object.keys(pend).length){stat();if(!confirm('아직 저장되지 않은 기록이 있어요. 이 기기에서 다시 로그인하면 이어서 저장돼요. 로그아웃할까요?'))return}out();$('uid').focus()};
