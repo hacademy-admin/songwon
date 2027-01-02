@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="hj-api" content="">
+<meta name="hj-api" content="https://script.google.com/macros/s/AKfycbyWVFyjxTwOTkFgTcbfsTktJed81W4o2LQfjdPSPBOYL9M_PShMBDREg0_vsoxdPCFNFA/exec">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#182f67">
@@ -227,17 +227,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vf)history.back()})
 if(history.state?.v)history.replaceState(null,'');
 /* ── 로그인: 저장소를 연결하면 서버가 비밀번호를 확인한다. 그 전에는 화면만 가린다 ── */
 const WHO={song1:'H',drj:'J'},MSG={pw:'아이디나 비밀번호가 맞지 않아요.',locked:'여러 번 틀려서 잠겼어요. 10분 뒤에 다시 해 주세요.',setup:'비밀번호를 아직 정하지 않았어요. 구글시트에서 setup을 실행해 주세요.'};
-/*OLD*/const OLD={H:"song1:15e87abfb50222c0d20aacdc038e7ee864b41f47d4016be4b3a4ed9d84104869",J:"drj:6d7a060c57971ed8be46e6629bbb5884d78720eee6910216cfd9456afc0239ba"};
-const code=async(i,p)=>{const u=s=>new TextEncoder().encode(s),k=await crypto.subtle.importKey('raw',u(p),'PBKDF2',false,['deriveBits']);
-  return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u('hj-songwon:'+i),iterations:300000},k,256))].map(x=>x.toString(16).padStart(2,'0')).join('')};
-async function oldLogin(w,p){const[i,c]=OLD[w].split(":");if(await code(i,p)!==c)throw"pw";LS.set("hj-songwon",OLD[w])}
-function oldStart(){const s=LS.get("hj-songwon");const w=Object.keys(OLD).find(k=>OLD[k]===s);w?enter(w):render()}/*END*/
+
 function enter(w){me=w;cur=null;tab=API?'a':'f';DB={students:[],ses:{}};live=false;edits=0;bad=false;const c=LS.get('hj-cls');if(CLS[c])cls=c;try{pend=JSON.parse(LS.get('hj-pend-'+me)||'{}')}catch(e){pend={}}render();scrollTo(0,0);pull()}
 function out(){if(tok)LS.set('hj-tok','');LS.set('hj-songwon','');tok='';me=null;live=false;DB={students:[],ses:{}};$('att').innerHTML='';render()}
 $('login').onsubmit=async e=>{e.preventDefault();$('lm').textContent='';const w=WHO[$('uid').value.trim().toLowerCase()],p=$('upw').value.trim();if(!w){$('lm').textContent=MSG.pw;return}$('ok').disabled=true;
-  try{if(API){tok=(await call({op:'login',who:w,pw:p})).tok;LS.set('hj-tok',tok)}else await oldLogin(w,p);$('upw').value='';enter(w)}catch(x){$('lm').textContent=MSG[x]||'연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';$('upw').select()}$('ok').disabled=false};
+  try{if(API){tok=(await call({op:'login',who:w,pw:p})).tok;LS.set('hj-tok',tok)};$('upw').value='';enter(w)}catch(x){$('lm').textContent=MSG[x]||'연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';$('upw').select()}$('ok').disabled=false};
 $('sw').onclick=()=>{if(going||Object.keys(pend).length){stat();if(!confirm('아직 저장되지 않은 기록이 있어요. 이 기기에서 다시 로그인하면 이어서 저장돼요. 로그아웃할까요?'))return}out();$('uid').focus()};
-if(API){tok=LS.get('hj-tok');const w=tok.split('.')[1];T[w]&&+tok.split('.')[0]>Date.now()?enter(w):render()}else oldStart();
+if(API){tok=LS.get('hj-tok');const w=tok.split('.')[1];T[w]&&+tok.split('.')[0]>Date.now()?enter(w):render()}
 </script>
 </body>
 </html>
